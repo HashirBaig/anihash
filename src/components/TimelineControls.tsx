@@ -28,15 +28,20 @@ export default function TimelineControls({
       <button className="btn" onClick={onTogglePlay}>
         {playing ? "⏸ Pause" : "▶ Play"}
       </button>
+
       <input
         className="name"
         value={name}
         onChange={(e) => onNameChange(e.target.value)}
         placeholder="Animation name"
       />
+
       <button className="btn primary" onClick={onExport} disabled={exporting}>
         {exporting ? "Exporting…" : "Export MP4"}
       </button>
+
+      <span className="muted">D: duplicate to next empty cell</span>
+
       <label className="secs">
         Length
         <select

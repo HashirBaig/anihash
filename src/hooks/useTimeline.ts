@@ -35,6 +35,18 @@ export function useTimeline() {
   const clearCell = (cellIndex: number) =>
     setCells((c) => c.map((v, i) => (i === cellIndex ? null : v)));
 
+  const duplicateCurrent = () => {
+    const id = cells[current];
+    if (!id) return; // nothing to duplicate
+
+    for (let i = current + 1; i < cellCount; i++) {
+      if (cells[i] === null) {
+        placeFrame(i, id); // also moves the selection to cell i
+        return;
+      }
+    }
+  };
+
   const selectCell = (cellIndex: number) => {
     setPlaying(false);
     setCurrent(cellIndex);
@@ -58,6 +70,7 @@ export function useTimeline() {
     setSeconds,
     placeFrame,
     clearCell,
+    duplicateCurrent,
     selectCell,
     togglePlay,
     stop,

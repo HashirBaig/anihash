@@ -1,11 +1,14 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
 import FramePanel from "./components/FramePanel";
 import Screen from "./components/Screen";
 import TimelineControls from "./components/TimelineControls";
 import TimelineCells from "./components/TimelineCells";
+
 import { useFrames } from "./hooks/useFrames";
 import { useTimeline } from "./hooks/useTimeline";
 import { exportMp4 } from "./utils/exportMp4";
+
 import "./styles/app.css";
 
 export default function App() {
@@ -32,6 +35,22 @@ export default function App() {
       setExporting(false);
     }
   };
+
+  // UseEffect hook
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() !== "d" || e.repeat) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      // don't hijack typing in the name field or the length select
+      const tag = (e.target as HTMLElement).tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+
+      timeline.duplicateCurrent();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [timeline]);
 
   return (
     <div className="app">
