@@ -1,0 +1,168 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #16181d;
+  color: #e8e8ea;
+}
+.app {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  height: 100vh;
+}
+.panel {
+  border-right: 1px solid #2c3038;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+.panel h3 {
+  margin: 0;
+}
+.frame-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.frame {
+  background: #1f232b;
+  border-radius: 6px;
+  padding: 6px;
+  cursor: grab;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.frame img {
+  width: 56px;
+  height: 42px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 3px;
+}
+.frame span {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.screen {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  min-height: 0;
+}
+.screen img {
+  max-width: 100%;
+  max-height: 100%;
+  background: #fff;
+  box-shadow: 0 4px 24px #0008;
+}
+.timeline {
+  border-top: 1px solid #2c3038;
+  padding: 12px;
+  background: #1b1e24;
+}
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.btn {
+  background: #2c3340;
+  color: inherit;
+  border: 0;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.btn.primary {
+  background: #3b82f6;
+  color: #fff;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.name {
+  background: #0f1115;
+  color: inherit;
+  border: 1px solid #2c3038;
+  border-radius: 6px;
+  padding: 8px;
+  min-width: 180px;
+}
+.secs {
+  margin-left: auto;
+  font-size: 13px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.secs select {
+  background: #0f1115;
+  color: inherit;
+  border: 1px solid #2c3038;
+  border-radius: 6px;
+  padding: 6px;
+}
+.cells {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  padding: 0.5rem;
+}
+.cell {
+  flex: 0 0 64px;
+  height: 56px;
+  position: relative;
+  background: #0f1115;
+  border: 1px solid #2c3038;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.cell.sec {
+  border-left: 3px solid #555;
+}
+.cell.active {
+  outline: 2px solid #3b82f6;
+}
+.cell.over {
+  background: #23324d;
+}
+.cell small {
+  position: absolute;
+  top: 1px;
+  left: 3px;
+  font-size: 9px;
+  color: #888;
+  z-index: 1;
+  text-shadow: 0 0 2px #000;
+}
+.cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 3px;
+}
+.muted {
+  color: #888;
+  font-size: 13px;
+}
