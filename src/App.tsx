@@ -5,6 +5,11 @@ import Screen from "./components/Screen";
 import TimelineControls from "./components/TimelineControls";
 import TimelineCells from "./components/TimelineCells";
 
+import SoundPanel from "./components/SoundPanel";
+import TimelineAudioTrack from "./components/TimelineAudioTrack";
+
+import { useSounds } from "./hooks/useSounds";
+import { useAudioPlayback } from "./hooks/useAudioPlayback";
 import { useFrames } from "./hooks/useFrames";
 import { useTimeline } from "./hooks/useTimeline";
 import { exportMp4 } from "./utils/exportMp4";
@@ -14,6 +19,21 @@ import "./styles/app.css";
 export default function App() {
   const { frames, frameById, importFrames, removeFrame } = useFrames();
   const timeline = useTimeline();
+
+  const { sounds, soundById, importSounds, removeSound } = useSounds();
+  const clipSound = soundById(timeline.clip?.soundId ?? null);
+  useAudioPlayback(
+    timeline.playing,
+    timeline.current,
+    timeline.clip,
+    clipSound,
+  );
+
+  const handleRemoveSound = (id: string) => {
+    removeSound(id);
+    timeline.removeClipIfSound(id);
+  };
+
   const [name, setName] = useState("animation");
   const [exporting, setExporting] = useState(false);
 
@@ -33,7 +53,13 @@ export default function App() {
     timeline.stop();
     setExporting(true);
     try {
-      await exportMp4(visibleCells.map(frameById), name);
+      await exportMp4(
+        visibleCells.map(frameById),
+        name,
+        clipSound && timeline.clip
+          ? { buffer: clipSound.buffer, startCell: timeline.clip.startCell }
+          : null,
+      );
     } catch (err) {
       alert(`Export failed: ${(err as Error).message}`);
     } finally {
@@ -59,11 +85,18 @@ export default function App() {
 
   return (
     <div className="app">
-      <FramePanel
-        frames={frames}
-        onImport={handleImport}
-        onRemove={handleRemoveFrame}
-      />
+      <aside className="panel">
+        <FramePanel
+          frames={frames}
+          onImport={handleImport}
+          onRemove={handleRemoveFrame}
+        />
+        <SoundPanel
+          sounds={sounds}
+          onImport={importSounds}
+          onRemove={handleRemoveSound}
+        />
+      </aside>
 
       <main className="main">
         <Screen
@@ -82,14 +115,24 @@ export default function App() {
             seconds={timeline.seconds}
             onSecondsChange={timeline.setSeconds}
           />
-          <TimelineCells
-            cells={visibleCells}
-            current={timeline.current}
-            frameById={frameById}
-            onSelect={timeline.selectCell}
-            onClear={timeline.clearCell}
-            onDropFrame={timeline.placeFrame}
-          />
+          <div className="tracks">
+            <TimelineCells
+              cells={visibleCells}
+              current={timeline.current}
+              frameById={frameById}
+              onSelect={timeline.selectCell}
+              onClear={timeline.clearCell}
+              onDropFrame={timeline.placeFrame}
+            />
+            <TimelineAudioTrack
+              cellCount={timeline.cellCount}
+              clip={timeline.clip}
+              sound={clipSound}
+              onDropSound={(cell, soundId) => timeline.placeClip(soundId, cell)}
+              onMoveClip={timeline.moveClip}
+              onRemoveClip={timeline.removeClip}
+            />
+          </div>
         </section>
       </main>
     </div>

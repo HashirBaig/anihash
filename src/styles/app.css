@@ -147,12 +147,74 @@ body {
   border-radius: 6px;
   padding: 6px;
 }
+.tracks {
+  overflow-x: auto;
+  padding-bottom: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
 .cells {
   display: flex;
   gap: 2px;
-  overflow-x: auto;
-  padding-bottom: 6px;
-  padding: 0.5rem;
+  width: max-content;
+}
+.audio-row {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  width: max-content;
+}
+.cell.audio {
+  height: 40px;
+  cursor: default;
+  background: #12151a;
+}
+.audio-clip {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 8px;
+  background: #2e7d5b;
+  border-radius: 4px;
+  cursor: grab;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.audio-clip button {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #0004;
+  color: #fff;
+  font-size: 10px;
+  cursor: pointer;
+}
+.panel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+.panel-section.frames {
+  flex: 1;
+}
+.panel-section.sounds {
+  max-height: 38%;
+}
+.frame .sound-icon {
+  flex: none;
+  width: 56px;
+  font-size: 18px;
+  text-align: center;
 }
 .cell {
   flex: 0 0 64px;

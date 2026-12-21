@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { FPS, MAX_CELLS } from "../constants";
-import type { CellValue } from "../types";
+import type { CellValue, AudioClip } from "../types";
 
 const emptyCells = (): CellValue[] => Array(MAX_CELLS).fill(null);
 
 export function useTimeline() {
   const [cells, setCells] = useState<CellValue[]>(emptyCells);
+  const [clip, setClip] = useState<AudioClip | null>(null);
   const [seconds, setSecondsState] = useState(1);
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -31,6 +32,14 @@ export function useTimeline() {
     setCells((c) => c.map((v, i) => (i === cellIndex ? frameId : v)));
     setCurrent(cellIndex);
   };
+
+  const placeClip = (soundId: string, startCell: number) =>
+    setClip({ soundId, startCell });
+  const moveClip = (startCell: number) =>
+    setClip((c) => (c ? { ...c, startCell } : c));
+  const removeClip = () => setClip(null);
+  const removeClipIfSound = (soundId: string) =>
+    setClip((c) => (c?.soundId === soundId ? null : c));
 
   const clearCell = (cellIndex: number) =>
     setCells((c) => c.map((v, i) => (i === cellIndex ? null : v)));
@@ -79,5 +88,10 @@ export function useTimeline() {
     togglePlay,
     stop,
     reset,
+    clip,
+    placeClip,
+    moveClip,
+    removeClip,
+    removeClipIfSound,
   };
 }

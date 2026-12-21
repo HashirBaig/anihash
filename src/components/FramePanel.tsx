@@ -8,7 +8,7 @@ type Props = {
 
 export default function FramePanel({ frames, onImport, onRemove }: Props) {
   return (
-    <aside className="panel">
+    <section className="panel">
       <h3>Frames</h3>
 
       <label className="btn">
@@ -53,6 +53,6 @@ export default function FramePanel({ frames, onImport, onRemove }: Props) {
           </div>
         ))}
       </div>
-    </aside>
+    </section>
   );
 }
