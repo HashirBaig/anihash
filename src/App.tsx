@@ -112,7 +112,7 @@ export default function App() {
             onNameChange={setName}
             exporting={exporting}
             onExport={handleExport}
-            seconds={timeline.seconds}
+            cellCount={timeline.cellCount}
             onSecondsChange={timeline.setSeconds}
           />
           <div className="tracks">
@@ -123,6 +123,7 @@ export default function App() {
               onSelect={timeline.selectCell}
               onClear={timeline.clearCell}
               onDropFrame={timeline.placeFrame}
+              onAdd={timeline.addCell}
             />
             <TimelineAudioTrack
               cellCount={timeline.cellCount}

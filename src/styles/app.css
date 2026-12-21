@@ -254,3 +254,18 @@ body {
   color: #888;
   font-size: 13px;
 }
+
+.cell-add {
+  flex: 0 0 40px;
+  height: 56px;
+  border: 1px dashed #3a4150;
+  border-radius: 4px;
+  background: transparent;
+  color: #8a94a6;
+  font-size: 22px;
+  cursor: pointer;
+}
+.cell-add:hover {
+  border-color: #3b82f6;
+  color: #3b82f6;
+}

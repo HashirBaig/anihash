@@ -9,6 +9,7 @@ type Props = {
   onSelect: (index: number) => void;
   onClear: (index: number) => void;
   onDropFrame: (index: number, frameId: string) => void;
+  onAdd: () => void;
 };
 
 export default function TimelineCells({
@@ -18,6 +19,7 @@ export default function TimelineCells({
   onSelect,
   onClear,
   onDropFrame,
+  onAdd,
 }: Props) {
   const [dragOver, setDragOver] = useState<number | null>(null);
 
@@ -49,6 +51,15 @@ export default function TimelineCells({
           </div>
         );
       })}
+
+      <button
+        className="cell-add"
+        onClick={onAdd}
+        title="Add a cell"
+        aria-label="Add a cell"
+      >
+        +
+      </button>
     </div>
   );
 }

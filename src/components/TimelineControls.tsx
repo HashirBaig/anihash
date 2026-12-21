@@ -1,4 +1,4 @@
-import { FPS, MAX_SECONDS } from "../constants";
+import { FPS, PRESET_SECONDS } from "../constants";
 
 type Props = {
   playing: boolean;
@@ -7,11 +7,9 @@ type Props = {
   onNameChange: (name: string) => void;
   exporting: boolean;
   onExport: () => void;
-  seconds: number;
+  cellCount: number;
   onSecondsChange: (seconds: number) => void;
 };
-
-const OPTIONS = Array.from({ length: MAX_SECONDS }, (_, i) => i + 1);
 
 export default function TimelineControls({
   playing,
@@ -20,7 +18,7 @@ export default function TimelineControls({
   onNameChange,
   exporting,
   onExport,
-  seconds,
+  cellCount,
   onSecondsChange,
 }: Props) {
   return (
@@ -43,17 +41,33 @@ export default function TimelineControls({
       <span className="muted">D: duplicate to next empty cell</span>
 
       <label className="secs">
-        Length
-        <select
-          value={seconds}
-          onChange={(e) => onSecondsChange(Number(e.target.value))}
-        >
-          {OPTIONS.map((s) => (
-            <option key={s} value={s}>
-              {s}s ({s * FPS} cells)
-            </option>
-          ))}
-        </select>
+        {(() => {
+          const preset =
+            cellCount % FPS === 0 && PRESET_SECONDS.includes(cellCount / FPS)
+              ? cellCount / FPS
+              : null;
+          return (
+            <label className="secs">
+              Length
+              <select
+                value={preset ?? "custom"}
+                onChange={(e) => {
+                  if (e.target.value !== "custom")
+                    onSecondsChange(Number(e.target.value));
+                }}
+              >
+                {PRESET_SECONDS.map((s) => (
+                  <option key={s} value={s}>
+                    {s}s ({s * FPS} cells)
+                  </option>
+                ))}
+                {preset === null && (
+                  <option value="custom">Custom ({cellCount} cells)</option>
+                )}
+              </select>
+            </label>
+          );
+        })()}
       </label>
     </div>
   );

@@ -1,17 +1,15 @@
 import { useEffect, useState } from "react";
-import { FPS, MAX_CELLS } from "../constants";
+import { FPS } from "../constants";
 import type { CellValue, AudioClip } from "../types";
 
-const emptyCells = (): CellValue[] => Array(MAX_CELLS).fill(null);
+const emptyCells = (n = FPS): CellValue[] => Array(n).fill(null);
 
 export function useTimeline() {
-  const [cells, setCells] = useState<CellValue[]>(emptyCells);
   const [clip, setClip] = useState<AudioClip | null>(null);
-  const [seconds, setSecondsState] = useState(1);
+  const [cells, setCells] = useState<CellValue[]>(() => emptyCells());
+  const [cellCount, setCellCount] = useState(FPS);
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(false);
-
-  const cellCount = seconds * FPS;
 
   // Playback loop
   useEffect(() => {
@@ -23,9 +21,22 @@ export function useTimeline() {
     return () => clearInterval(t);
   }, [playing, cellCount]);
 
+  // keep the cells array at least n long
+  const growTo = (n: number) =>
+    setCells((c) => (c.length >= n ? c : [...c, ...emptyCells(n - c.length)]));
+
+  // dropdown presets: 1s / 2s / 3s
   const setSeconds = (s: number) => {
-    setSecondsState(s);
-    setCurrent((c) => (c >= s * FPS ? 0 : c));
+    const n = s * FPS;
+    growTo(n);
+    setCellCount(n);
+    setCurrent((c) => (c >= n ? 0 : c));
+  };
+
+  // "+" button
+  const addCell = () => {
+    growTo(cellCount + 1);
+    setCellCount(cellCount + 1);
   };
 
   const placeFrame = (cellIndex: number, frameId: string) => {
@@ -68,14 +79,14 @@ export function useTimeline() {
   const stop = () => setPlaying(false);
 
   const reset = () => {
-    setCells(emptyCells());
+    setCells(emptyCells(cellCount));
     setCurrent(0);
     setPlaying(false);
   };
 
   return {
     cells,
-    seconds,
+    addCell,
     cellCount,
     current,
     playing,
