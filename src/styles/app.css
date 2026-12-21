@@ -30,6 +30,7 @@ body {
   gap: 8px;
 }
 .frame {
+  position: relative;
   background: #1f232b;
   border-radius: 6px;
   padding: 6px;
@@ -37,6 +38,31 @@ body {
   display: flex;
   gap: 8px;
   align-items: center;
+}
+
+.frame-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #c0392b;
+  color: #fff;
+  font-size: 11px;
+  line-height: 20px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.frame:hover .frame-remove,
+.frame-remove:focus-visible {
+  opacity: 1;
+}
+.frame-remove:hover {
+  background: #e74c3c;
 }
 .frame img {
   width: 56px;

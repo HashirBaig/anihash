@@ -12,7 +12,7 @@ import { exportMp4 } from "./utils/exportMp4";
 import "./styles/app.css";
 
 export default function App() {
-  const { frames, frameById, importFrames } = useFrames();
+  const { frames, frameById, importFrames, removeFrame } = useFrames();
   const timeline = useTimeline();
   const [name, setName] = useState("animation");
   const [exporting, setExporting] = useState(false);
@@ -22,6 +22,11 @@ export default function App() {
   const handleImport = async (files: File[]) => {
     await importFrames(files);
     timeline.reset();
+  };
+
+  const handleRemoveFrame = (id: string) => {
+    removeFrame(id);
+    timeline.clearFrameFromCells(id);
   };
 
   const handleExport = async () => {
@@ -54,7 +59,11 @@ export default function App() {
 
   return (
     <div className="app">
-      <FramePanel frames={frames} onImport={handleImport} />
+      <FramePanel
+        frames={frames}
+        onImport={handleImport}
+        onRemove={handleRemoveFrame}
+      />
 
       <main className="main">
         <Screen

@@ -29,5 +29,11 @@ export function useFrames() {
     setFrames(loaded);
   };
 
-  return { frames, frameById, importFrames };
+  const removeFrame = (id: string) => {
+    const target = frames.find((f) => f.id === id);
+    if (target) URL.revokeObjectURL(target.url);
+    setFrames((fs) => fs.filter((f) => f.id !== id));
+  };
+
+  return { frames, frameById, importFrames, removeFrame };
 }
